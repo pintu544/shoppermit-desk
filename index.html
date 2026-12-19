@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopPermit Desk — Maharashtra Shop Registration Checklist</title>
+  <meta name="description" content="Plan your shop permits and registrations in Maharashtra. Synthetic demo for Cognizant Open Agentic Web Challenge.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>ShopPermit Desk</h1>
+      <p class="tagline">Maharashtra Shop Registration Checklist</p>
+    </div>
+  </header>
+
+  <div class="synthetic-banner" role="alert" aria-live="polite">
+    <div class="container">
+      <strong>⚠️ Synthetic Demo Dataset:</strong> This tool uses illustrative data for demonstration purposes only. 
+      Fees and timelines are not legal advice. No actual filing or payment is performed.
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <div class="planner-section">
+      <section class="planner-form card">
+        <h2>Plan Your Permits</h2>
+        <form id="planner-form">
+          <div class="form-group">
+            <label for="business-type">Business Type</label>
+            <select id="business-type" name="businessType" required>
+              <option value="">Select business type...</option>
+              <option value="kirana">Kirana / General Store</option>
+              <option value="cafe">Café / Restaurant</option>
+              <option value="salon">Salon / Beauty Parlour</option>
+              <option value="pharmacy">Pharmacy / Medical Store</option>
+              <option value="clothing">Clothing / Apparel Shop</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" placeholder="e.g., Mumbai, Pune, Nagpur">
+          </div>
+
+          <div class="form-group">
+            <label for="employees">Number of Employees</label>
+            <input type="number" id="employees" name="employees" min="0" value="0" required>
+            <small class="form-hint">Enter 0 if you are the sole proprietor</small>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="serves-food" name="servesFood">
+              <span>Serves or sells food items</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Get Checklist</button>
+            <button type="reset" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results-section" class="results-section" hidden>
+        <div class="results-header">
+          <h2>Your Permit Checklist</h2>
+          <div class="summary-cards">
+            <div class="summary-card">
+              <div class="summary-label">Total Permits</div>
+              <div class="summary-value" id="summary-permits">0</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Documents Needed</div>
+              <div class="summary-value" id="summary-documents">0</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Fee Range (₹)</div>
+              <div class="summary-value" id="summary-fees">0 - 0</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Timeline (days)</div>
+              <div class="summary-value" id="summary-days">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="permits-list" class="permits-list">
+          <!-- Permit cards will be inserted here -->
+        </div>
+
+        <div class="documents-section card">
+          <h3>All Documents You'll Need</h3>
+          <ul id="documents-list" class="documents-list">
+            <!-- Documents will be inserted here -->
+          </ul>
+        </div>
+
+        <div class="form-actions">
+          <button id="save-plan-btn" class="btn btn-primary">Save This Plan</button>
+        </div>
+
+        <div id="save-status" class="save-status" hidden></div>
+      </section>
+    </div>
+
+    <aside class="assistant-section">
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask ShopPermit Desk</h2>
+        <p>Describe your shop and the assistant builds the same checklist, in order, with documents.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing is filed or paid here.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the planner directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <div class="how-agents card">
+        <h3>How Agents Use This Site</h3>
+        <p>This site exposes machine-readable definitions for AI agents:</p>
+        <ul class="agent-links">
+          <li>
+            <a href="agent-manifest.json" target="_blank" rel="noopener" data-agent-check="manifest-link">
+              <strong>agent-manifest.json</strong> — Agent capabilities and tools
+            </a>
+          </li>
+          <li>
+            <a href="shoppermit_desk.network.json" target="_blank" rel="noopener" data-agent-check="network-link">
+              <strong>shoppermit_desk.network.json</strong> — Neuro SAN data model
+            </a>
+          </li>
+        </ul>
+        <p class="footnote">
+          Built for the <a href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener">Cognizant Open Agentic Web Challenge</a>
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        ShopPermit Desk — A synthetic demo for the Cognizant Open Agentic Web Challenge. 
+        Not affiliated with any government agency.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/desk.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

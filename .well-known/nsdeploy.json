@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "shoppermit_desk",
+        "permit_guide"
+      ],
+      "front_man": "permit_guide",
+      "network": "shoppermit_desk",
+      "url": "shoppermit_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
